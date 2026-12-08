@@ -7,6 +7,7 @@ The score is an **alignment estimate**, not an ATS ranking, hiring prediction, o
 ## Features
 
 - Paste resume and job-description text, or upload a PDF/DOCX resume and paste the job description.
+- Uploaded resume files are limited to 4 MB to fit Vercel's standard function request-size limit.
 - Review and edit extracted resume text before sending it for analysis.
 - See job requirements, alignment scores, gaps, and original-versus-tailored bullet changes.
 - See low-confidence and risk flags, and suggestions removed by mechanical guardrails.
@@ -62,6 +63,12 @@ npm run build
 npm start
 ```
 
+## Deploy to Vercel
+
+Import this repository as a Next.js project and keep the default build settings (`npm run build`, Next.js output). Add `GROQ_API_KEY` as a server-side environment variable in the Vercel project settings, and set `GROQ_MODEL` to the model configured in `.env.example`. Add both variables to the Preview and Production environments as needed; never use a `NEXT_PUBLIC_` prefix for the key.
+
+The API routes use the Node.js runtime. Resume uploads are capped at 4 MB because Vercel's standard function request body limit is 4.5 MB, including multipart overhead. Larger uploads require Vercel's separately enabled larger-body option and additional function memory.
+
 ## Use the workspace
 
 1. Paste resume text, or choose **Upload PDF/DOCX**. The app extracts text in memory and places it in the resume editor.
@@ -96,4 +103,5 @@ lib/              Schemas, Groq client, parsing, scoring, guardrails, and PDF re
 
 - [Architecture](docs/architecture.md)
 - [Implementation plan](docs/implementation-plan.md)
+- [Deployment development plan](docs/development-plan.md)
 - [Edge cases](docs/edge-cases/README.md)

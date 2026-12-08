@@ -6,7 +6,12 @@ import { JobDescriptionExtractionSchema, JobDescriptionProfileSchema, ParseRespo
 import { extractPdfText } from "@/lib/parsers/pdf";
 import { extractDocxText } from "@/lib/parsers/docx";
 
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+// Vercel's standard function request-body limit is 4.5 MB. Leave room for
+// multipart boundaries and headers by keeping the uploaded file below 4 MiB.
+const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export function GET() { return methodNotAllowed("parse"); }
 
@@ -16,7 +21,7 @@ export async function POST(request: Request) {
     try { form = await request.formData(); } catch { return apiError("VALIDATION", "parse", "Could not read the uploaded document."); }
     const file = form.get("resumeFile");
     if (!(file instanceof File)) return apiError("VALIDATION", "parse", "Choose a PDF or DOCX resume to upload.");
-    if (file.size === 0 || file.size > MAX_UPLOAD_BYTES) return apiError("VALIDATION", "parse", "The resume file must be between 1 byte and 10 MB.", 413);
+    if (file.size === 0 || file.size > MAX_UPLOAD_BYTES) return apiError("VALIDATION", "parse", "The resume file must be between 1 byte and 4 MB.", 413);
     const extension = file.name.toLowerCase().split(".").pop();
     if (extension !== "pdf" && extension !== "docx") return apiError("VALIDATION", "parse", "Upload a PDF or DOCX resume.");
     try {

@@ -4,6 +4,9 @@ import { completeJson, LlmError } from "@/lib/llm";
 import { computeOverallScore } from "@/lib/scoring";
 import { AnalyzeInputSchema, AnalyzeResponseSchema, GapAnalysisOutputSchema, MatchComponentsSchema, MatchScoreSchema } from "@/lib/schemas";
 
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
 export function GET() { return methodNotAllowed("analyze"); }
 
 export async function POST(request: Request) {

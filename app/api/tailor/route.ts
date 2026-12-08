@@ -6,6 +6,9 @@ import { completeJson, LlmError } from "@/lib/llm";
 import { computeOverallScore } from "@/lib/scoring";
 import { GapAnalysisOutputSchema, MatchComponentsSchema, MatchScoreSchema, TailorInputSchema, TailorResponseSchema, TailoredResumeSchema } from "@/lib/schemas";
 
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
 export function GET() { return methodNotAllowed("tailor"); }
 
 export async function POST(request: Request) {
