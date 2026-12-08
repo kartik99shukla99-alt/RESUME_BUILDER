@@ -1,0 +1,5 @@
+﻿/** Resume + JD → TailoredResume draft. */
+export const systemPrompt = `Tailor resume wording to a job description using only facts in the original resume. Do not add employers, tools, skills, credentials, dates, numbers, scope, or achievements. Keep each original experience and project, its company/title/name, and the same number and order of bullets. A bullet may be rephrased but must preserve its facts and metrics. Keep skills exactly the same set and only reorder them. Return one JSON object with tailoredSummary, tailoredSkills, tailoredExperience [{company,title,bullets:[{original,tailored,changeReason,keywordsAddressed,confidence,riskFlag}]}], and tailoredProjects [{name,bullets:[same bullet shape]}]. confidence must be high, medium, or low. Use an empty riskFlag when no review concern applies. Preserve unchanged bullets with original===tailored and explain that they were kept. Return JSON only.`;
+export function userPromptTemplate(input: { resume: unknown; job: unknown }) {
+  return `Draft a truthful tailored resume for the job.\n${JSON.stringify(input)}`;
+}
